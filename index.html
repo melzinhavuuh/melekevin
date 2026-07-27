@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Melina & Kevin — Uma história para sentir</title>
+
+<style>
+
+/* =========================================================
+   CONFIGURAÇÕES GERAIS
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #12050d;
+    color: #fff;
+    font-family: Georgia, 'Times New Roman', serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+section {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   FUNDO ANIMADO
+========================================================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255, 80, 150, .15), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(255, 30, 100, .12), transparent 30%),
+        linear-gradient(135deg, #16050e, #3a0b22, #16050e);
+}
+
+.background::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.2) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: stars 20s linear infinite;
+    opacity: .3;
+}
+
+@keyframes stars {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-60px);
+    }
+}
+
+
+/* =========================================================
+   ABERTURA
+========================================================= */
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background:
+        radial-gradient(circle at center, #4b102e, #17050e 70%);
+    transition:
+        opacity 1.5s ease,
+        visibility 1.5s ease;
+}
+
+#intro.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-content {
+    width: min(90%, 650px);
+    animation: introAppear 2s ease;
+}
+
+@keyframes introAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.intro-small {
+    font-size: 14px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #f9b5d0;
+    margin-bottom: 30px;
+}
+
+.intro-title {
+    font-size: clamp(30px, 6vw, 65px);
+    line-height: 1.15;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.intro-subtitle {
+    color: #eab5ca;
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 45px;
+}
+
+.open-button {
+    position: relative;
+    border: 1px solid rgba(255,255,255,.5);
+    background: rgba(255,255,255,.08);
+    color: white;
+    padding: 17px 45px;
+    border-radius: 50px;
+    font-size: 14px;
+    letter-spacing: 4px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: .5s;
+}
+
+.open-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.3),
+        transparent
+    );
+    transform: translateX(-100%);
+    transition: .7s;
+}
+
+.open-button:hover::before {
+    transform: translateX(100%);
+}
+
+.open-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px rgba(255,100,170,.5);
+}
+
+
+/* =========================================================
+   CORAÇÕES
+========================================================= */
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    width: 18px;
+    height: 18px;
+    background: #ff6fa8;
+    transform: rotate(-45deg);
+    opacity: 0;
+    animation: floatHeart linear infinite;
+    filter: drop-shadow(0 0 8px rgba(255,80,150,.7));
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -9px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: 9px;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(-45deg) scale(.5);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .7;
+    }
+
+    80% {
+        opacity: .5;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(-45deg) scale(1.3);
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   CARTA / HERO
+========================================================= */
+
+#letter {
+    padding: 120px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.letter-container {
+    width: min(950px, 94%);
+    position: relative;
+}
+
+.letter-card {
+    position: relative;
+    padding: clamp(35px, 7vw, 90px);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.97),
+            rgba(255,235,243,.97)
+        );
+    color: #4a172c;
+    border-radius: 5px;
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.5),
+        0 0 60px rgba(255,70,140,.12);
+}
+
+.letter-card::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 1px solid rgba(150,40,90,.2);
+    pointer-events: none;
+}
+
+.letter-decoration {
+    text-align: center;
+    font-size: 35px;
+    color: #c22d67;
+    margin-bottom: 25px;
+}
+
+.letter-title {
+    text-align: center;
+    font-size: clamp(35px, 7vw, 70px);
+    font-weight: normal;
+    color: #7d1745;
+    margin-bottom: 15px;
+}
+
+.letter-subtitle {
+    text-align: center;
+    font-style: italic;
+    color: #9d5776;
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 60px;
+}
+
+.letter-text {
+    font-size: 18px;
+    line-height: 2;
+    color: #542039;
+}
+
+.letter-text p {
+    margin-bottom: 30px;
+}
+
+.dropcap::first-letter {
+    font-size: 65px;
+    float: left;
+    line-height: .8;
+    padding-right: 8px;
+    color: #c22d67;
+}
+
+
+/* =========================================================
+   TÍTULOS
+========================================================= */
+
+.section-title {
+    text-align: center;
+    font-size: clamp(32px, 6vw, 58px);
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.section-subtitle {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 70px;
+    color: #e7b6ca;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   INTERAÇÃO DO AMOR
+========================================================= */
+
+#love-test {
+    padding: 120px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.love-box {
+    width: min(800px, 95%);
+    padding: 70px 30px;
+    text-align: center;
+    border-radius: 30px;
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,160,200,.2);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 80px rgba(0,0,0,.25);
+}
+
+.love-question {
+    font-size: clamp(28px, 5vw, 50px);
+    font-weight: normal;
+    line-height: 1.3;
+    margin-bottom: 45px;
+}
+
+.love-button {
+    border: none;
+    background: linear-gradient(135deg, #ff4d91, #b8185b);
+    color: white;
+    padding: 18px 50px;
+    border-radius: 50px;
+    font-size: 15px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 10px 40px rgba(255,50,130,.3);
+    transition: .4s;
+}
+
+.love-button:hover {
+    transform: scale(1.07);
+}
+
+.progress-container {
+    display: none;
+    margin-top: 40px;
+}
+
+.progress-bar {
+    height: 10px;
+    background: rgba(255,255,255,.1);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff76ad, #ffbdd8);
+    border-radius: inherit;
+    transition: width .2s;
+}
+
+.progress-number {
+    margin-top: 15px;
+    font-size: 28px;
+    color: #ff9fc4;
+}
+
+.love-result {
+    display: none;
+    animation: resultAppear 1.5s ease;
+}
+
+@keyframes resultAppear {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.result-title {
+    font-size: 35px;
+    color: #ff9fc4;
+    margin-bottom: 30px;
+}
+
+.result-text {
+    font-size: 21px;
+    line-height: 1.9;
+    color: #f4d5e2;
+}
+
+
+/* =========================================================
+   CONTADOR
+========================================================= */
+
+#counter {
+    padding: 130px 20px;
+    text-align: center;
+}
+
+.counter {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 60px auto;
+    max-width: 900px;
+}
+
+.counter-item {
+    min-width: 140px;
+    padding: 30px 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,150,190,.15);
+}
+
+.counter-number {
+    display: block;
+    font-size: 42px;
+    color: #ff8fbb;
+}
+
+.counter-label {
+    margin-top: 10px;
+    color: #d9a7bb;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.counter-text {
+    max-width: 750px;
+    margin: auto;
+    font-size: 19px;
+    line-height: 2;
+    color: #e8bfd0;
+}
+
+
+/* =========================================================
+   TEXTOS PROFUNDOS
+========================================================= */
+
+#deep-texts {
+    padding: 120px 20px;
+}
+
+.text-block {
+    max-width: 900px;
+    margin: 0 auto 120px;
+    padding: 60px;
+    border-left: 1px solid rgba(255,130,180,.4);
+    background: linear-gradient(
+        90deg,
+        rgba(255,80,150,.06),
+        transparent
+    );
+}
+
+.text-block h3 {
+    font-size: 35px;
+    font-weight: normal;
+    color: #ff9fc5;
+    margin-bottom: 35px;
+}
+
+.text-block p {
+    font-size: 19px;
+    line-height: 2;
+    color: #ebc9d7;
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   FRASES
+========================================================= */
+
+#quotes {
+    padding: 140px 20px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.quote-stage {
+    width: min(900px, 95%);
+    text-align: center;
+}
+
+.quote {
+    display: none;
+    animation: quoteIn 2s ease;
+}
+
+.quote.active {
+    display: block;
+}
+
+@keyframes quoteIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.quote-text {
+    font-size: clamp(27px, 5vw, 50px);
+    line-height: 1.5;
+    font-style: italic;
+    color: #ffe0eb;
+}
+
+.quote-author {
+    display: block;
+    margin-top: 35px;
+    color: #ff8fb9;
+    letter-spacing: 3px;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   POLAROIDS
+========================================================= */
+
+#photos {
+    padding: 120px 20px;
+}
+
+.polaroid-gallery {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 45px;
+}
+
+.polaroid {
+    width: 280px;
+    padding: 12px 12px 28px;
+    background: #fff;
+    color: #4b2435;
+    box-shadow: 0 20px 50px rgba(0,0,0,.5);
+    transition: .6s;
+    opacity: 0;
+    transform: translateY(60px) rotate(-5deg);
+}
+
+.polaroid.show {
+    opacity: 1;
+    transform: translateY(0) rotate(-5deg);
+}
+
+.polaroid:nth-child(2) {
+    transform: translateY(60px) rotate(4deg);
+}
+
+.polaroid:nth-child(2).show {
+    transform: translateY(0) rotate(4deg);
+}
+
+.polaroid:nth-child(3) {
+    transform: translateY(60px) rotate(-2deg);
+}
+
+.polaroid:nth-child(3).show {
+    transform: translateY(0) rotate(-2deg);
+}
+
+.polaroid:hover {
+    transform: translateY(-15px) rotate(0deg) scale(1.05) !important;
+    z-index: 5;
+}
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.polaroid-caption {
+    text-align: center;
+    font-family: 'Comic Sans MS', cursive;
+    margin-top: 18px;
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   ENCERRAMENTO
+========================================================= */
+
+#ending {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.ending-content {
+    max-width: 850px;
+}
+
+.ending-line {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: 1.5s;
+    margin-bottom: 25px;
+}
+
+.ending-line.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ending-small {
+    font-size: 20px;
+    color: #d9a4bb;
+}
+
+.ending-big {
+    font-size: clamp(30px, 6vw, 65px);
+    color: #ffb0cd;
+    line-height: 1.4;
+}
+
+.names {
+    margin-top: 80px;
+    font-size: clamp(40px, 8vw, 80px);
+    color: white;
+}
+
+.date {
+    margin-top: 15px;
+    letter-spacing: 5px;
+    color: #ff9bbb;
+}
+
+.made {
+    margin-top: 30px;
+    color: #c88da8;
+    font-style: italic;
+}
+
+.final-phrase {
+    margin-top: 50px;
+    font-size: 20px;
+    color: #e9c0d0;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .letter-card {
+        padding: 35px 25px;
+    }
+
+    .letter-card::before {
+        inset: 8px;
+    }
+
+    .letter-text {
+        font-size: 16px;
+        line-height: 1.9;
+    }
+
+    .text-block {
+        padding: 35px 20px;
+    }
+
+    .text-block p {
+        font-size: 17px;
+    }
+
+    .polaroid {
+        width: min(90%, 300px);
+    }
+
+    .counter-item {
+        min-width: 130px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     FUNDO
+===================================================== -->
+
+<div class="background"></div>
+
+<div class="floating-hearts" id="hearts"></div>
+
+
+<!-- =====================================================
+     ABERTURA
+===================================================== -->
+
+<div id="intro">
+
+    <div class="intro-content">
+
+        <div class="intro-small">
+            Para você
+        </div>
+
+        <h1 class="intro-title">
+            Eu poderia tentar explicar o motivo de você estar aqui...
+        </h1>
+
+        <p class="intro-subtitle">
+            Mas talvez seja melhor você descobrir sozinho.
+        </p>
+
+        <button class="open-button" onclick="openLetter()">
+            ABRIR
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MÚSICA
+===================================================== -->
+
+<audio id="music" loop preload="auto">
+    <source src="Sonhos para quem quiser - Simony (youtube).mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- =====================================================
+     CARTA
+===================================================== -->
+
+<section id="letter">
+
+<div class="letter-container">
+
+<div class="letter-card">
+
+<div class="letter-decoration">
+    ♡
+</div>
+
+<h1 class="letter-title">
+    Melina & Kevin
+</h1>
+
+<div class="letter-subtitle">
+    Talvez a nossa história ainda não tenha um nome...
+    <br>
+    mas isso não significa que ela não tenha significado.
+</div>
+
+
+<div class="letter-text">
+
+<p class="dropcap">
+Existem histórias que começam de um jeito simples, histórias que parecem saber exatamente para onde estão indo. E existem aquelas que precisam de tempo. Histórias que se perdem, que encontram caminhos diferentes, que conhecem a distância e, mesmo depois de tudo, acabam encontrando uma maneira de voltar. Talvez a nossa seja uma dessas.
+</p>
+
+<p>
+Nós já tivemos um começo antes. Já existiu algo entre nós, uma história que, naquela época, não conseguiu continuar da maneira que talvez pudesse. E talvez a vida tenha seus próprios motivos para fazer algumas coisas acontecerem no tempo errado. Às vezes, duas pessoas podem gostar uma da outra e, ainda assim, não conseguirem viver tudo aquilo que sentem.
+</p>
+
+<p>
+Mas o tempo passa. As pessoas mudam. A vida ensina. A gente cresce, aprende sobre si mesmo e começa a enxergar algumas coisas com outros olhos. E talvez tenha sido justamente isso que aconteceu conosco.
+</p>
+
+<p>
+Depois de tudo que já vivemos, de todas as voltas que a vida deu e de todos os caminhos que acabaram nos colocando novamente diante um do outro, chegou o dia 22 de junho de 2026.
+</p>
+
+<p>
+E, de alguma maneira, aquele dia representou uma nova oportunidade. Não uma oportunidade de apagar o passado, porque ele sempre fará parte daquilo que somos, mas uma oportunidade de olhar para o presente e perguntar se talvez ainda existisse alguma coisa aqui que valesse a pena cuidar.
+</p>
+
+<p>
+E existia.
+</p>
+
+<p>
+Talvez ainda exista.
+</p>
+
+<p>
+Nós tivemos idas e vindas. Tivemos momentos em que a vida pareceu colocar distância entre nós. Mas nem todas as coisas que nos afastaram nasceram dentro daquilo que sentíamos um pelo outro. Muitas vezes, foram circunstâncias pessoais, situações da vida real, coisas que estavam acontecendo fora de nós e que acabaram interferindo no caminho que estávamos tentando construir.
+</p>
+
+<p>
+E mesmo assim, de alguma forma, nós continuamos encontrando espaço um para o outro.
+</p>
+
+<p>
+Até que chegou um momento em que decidimos nos permitir.
+</p>
+
+<p>
+Nos permitir conversar mais. Nos permitir compartilhar mais da nossa vida. Dividir nossos dias, nossas preocupações, nossas alegrias, nossos pensamentos e até aquelas pequenas coisas que talvez pareçam insignificantes para qualquer outra pessoa, mas que começam a significar muito quando existe alguém especial do outro lado.
+</p>
+
+<p>
+Nós nos permitimos ficar mais perto.
+</p>
+
+<p>
+E talvez essa seja uma das coisas mais bonitas que poderiam ter acontecido conosco.
+</p>
+
+<p>
+Porque dar uma nova chance para alguém não significa fingir que nada aconteceu antes. Significa olhar para tudo que aconteceu, reconhecer aquilo que aprendemos e decidir que, apesar de tudo, ainda existe uma vontade de tentar fazer diferente.
+</p>
+
+<p>
+E é isso que eu sinto quando penso em nós.
+</p>
+
+<p>
+Eu não quero que você seja apenas uma lembrança bonita de uma história que poderia ter sido. Eu não quero que você seja apenas alguém que passou pela minha vida e deixou sentimentos que um dia eu precisei guardar.
+</p>
+
+<p>
+Eu quero continuar descobrindo quem você é.
+</p>
+
+<p>
+Quero continuar conhecendo suas versões, suas mudanças, seus sonhos, suas inseguranças e tudo aquilo que faz você ser exatamente quem é. Quero continuar dividindo momentos, criando memórias e permitindo que a nossa história encontre seu próprio caminho.
+</p>
+
+<p>
+Eu não sei exatamente onde tudo isso vai chegar. E talvez ninguém consiga saber. A vida não entrega garantias sobre o futuro. Mas existe uma coisa que eu sei: você se tornou alguém importante demais para mim para que eu trate aquilo que existe entre nós como algo pequeno.
+</p>
+
+<p>
+Você ocupa um espaço dentro de mim que foi construído aos poucos. Um espaço feito de conversas, lembranças, momentos, saudades, reencontros e de tudo aquilo que nós ainda estamos vivendo.
+</p>
+
+<p>
+E talvez seja por isso que eu acredito que algumas histórias merecem uma segunda chance.
+</p>
+
+<p>
+Não porque o passado tenha sido perfeito.
+</p>
+
+<p>
+Mas porque o presente pode ser diferente.
+</p>
+
+<p>
+E porque, mesmo depois de tudo, nós ainda escolhemos nos permitir.
+</p>
+
+<p>
+Talvez seja isso que eu mais quero guardar: a certeza de que, em algum momento, nós dois decidimos abrir novamente uma porta que a vida já tinha fechado algumas vezes.
+</p>
+
+<p>
+E, dessa vez, eu espero que possamos caminhar por ela com mais calma, mais maturidade, mais verdade e, principalmente, com a vontade de descobrir juntos o que existe do outro lado.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     INTERAÇÃO
+===================================================== -->
+
+<section id="love-test">
+
+<div class="love-box">
+
+<h2 class="love-question">
+    Kevin, você quer descobrir o quanto Melina ama você?
+</h2>
+
+<button class="love-button" id="discoverButton" onclick="startLoveTest()">
+    DESCOBRIR ❤️
+</button>
+
+<div class="progress-container" id="progressContainer">
+
+<div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<div class="progress-number" id="progressNumber">
+    0%
+</div>
+
+</div>
+
+<div class="love-result" id="loveResult">
+
+<h3 class="result-title">
+    RESULTADO CONCLUÍDO.
+</h3>
+
+<p class="result-text">
+    O problema é que sentimentos assim não cabem em uma porcentagem.
+</p>
+
+<br>
+
+<p class="result-text">
+    Mas, se eu pudesse medir tudo o que você significa para mim,
+    provavelmente precisaria inventar uma nova escala.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTADOR
+===================================================== -->
+
+<section id="counter">
+
+<h2 class="section-title">
+    Desde que decidimos nos permitir novamente...
+</h2>
+
+<p class="section-subtitle">
+    Desde 22 de junho de 2026, cada segundo faz parte de uma história
+    que ainda está sendo escrita.
+</p>
+
+<div class="counter">
+
+<div class="counter-item">
+    <span class="counter-number" id="days">0</span>
+    <span class="counter-label">Dias</span>
+</div>
+
+<div class="counter-item">
+    <span class="counter-number" id="hours">0</span>
+    <span class="counter-label">Horas</span>
+</div>
+
+<div class="counter-item">
+    <span class="counter-number" id="minutes">0</span>
+    <span class="counter-label">Minutos</span>
+</div>
+
+<div class="counter-item">
+    <span class="counter-number" id="seconds">0</span>
+    <span class="counter-label">Segundos</span>
+</div>
+
+</div>
+
+<p class="counter-text">
+
+Pode parecer pouco tempo quando olhamos para o calendário.
+Pode parecer que tudo isso começou há pouco e que ainda estamos
+apenas no começo de uma história que nem sabemos exatamente como chamar.
+
+Mas, para mim, o tempo nunca foi medido apenas pelos dias que passaram.
+
+Foi medido pelos momentos que ficaram.
+
+Cada conversa, cada lugar, cada instante compartilhado encontrou um espaço
+dentro do meu coração e da minha memória.
+
+E são momentos que eu vou carregar comigo, independentemente do que a vida
+possa colocar diante de nós.
+
+Porque existem momentos que não precisam durar para sempre
+para se tornarem eternos dentro da gente.
+
+</p>
+
+</section>
+
+
+<!-- =====================================================
+     TEXTOS PROFUNDOS
+===================================================== -->
+
+<section id="deep-texts">
+
+<h2 class="section-title">
+    Algumas coisas que eu gostaria que você soubesse
+</h2>
+
+<p class="section-subtitle">
+    Existem sentimentos que são grandes demais para caber em uma única carta.
+</p>
+
+
+<div class="text-block">
+
+<h3>
+    O que você se tornou para mim
+</h3>
+
+<p>
+Você se tornou alguém que eu procuro nos meus pensamentos sem perceber.
+Alguém que começou a ocupar espaços do meu cotidiano que antes eram apenas meus.
+E talvez seja justamente isso que me faz entender o quanto você se tornou importante.
+</p>
+
+<p>
+Não foi uma coisa que aconteceu de uma hora para outra.
+Foi acontecendo aos poucos.
+Em cada conversa, em cada momento que dividimos, em cada vez que escolhemos
+ficar um pouco mais perto.
+</p>
+
+<p>
+E quando percebi, você já estava aqui.
+Em um lugar que eu não entrego facilmente.
+</p>
+
+</div>
+
+
+<div class="text-block">
+
+<h3>
+    A segunda chance que a vida nos deu
+</h3>
+
+<p>
+Talvez a vida tenha nos separado antes porque ainda precisávamos aprender
+algumas coisas individualmente.
+Talvez precisássemos crescer para entender aquilo que não conseguimos compreender
+quando tivemos nossa primeira oportunidade.
+</p>
+
+<p>
+Eu não sei se existe uma explicação perfeita para tudo que aconteceu.
+Mas sei que, depois de tantas voltas, nós encontramos novamente um caminho.
+</p>
+
+<p>
+E eu gosto de pensar que essa segunda chance não aconteceu por acaso.
+</p>
+
+</div>
+
+
+<div class="text-block">
+
+<h3>
+    Sobre todas as vezes que a vida tentou nos afastar
+</h3>
+
+<p>
+Nem sempre foi fácil.
+Nem tudo esteve sob nosso controle.
+Existiram situações pessoais, momentos difíceis e coisas da vida real
+que fizeram com que nosso caminho tivesse pausas e mudanças.
+</p>
+
+<p>
+Mas algumas conexões continuam existindo mesmo quando as circunstâncias
+não colaboram.
+E talvez a nossa seja uma dessas conexões.
+</p>
+
+<p>
+Porque, apesar das dificuldades, ainda encontramos uma maneira de voltar.
+Ainda encontramos espaço para conversar.
+Ainda encontramos motivos para permanecer.
+</p>
+
+</div>
+
+
+<div class="text-block">
+
+<h3>
+    O que eu espero que ainda exista entre nós
+</h3>
+
+<p>
+Eu espero que a gente continue evoluindo.
+Que continue aprendendo um sobre o outro.
+Que possamos construir algo que seja verdadeiro e que tenha espaço para crescer
+no nosso próprio tempo.
+</p>
+
+<p>
+Não quero apressar aquilo que precisa acontecer naturalmente.
+Quero apenas continuar permitindo que a vida nos mostre até onde podemos chegar.
+</p>
+
+<p>
+Quero que a gente continue dividindo a vida.
+Mesmo que seja aos poucos.
+Mesmo que seja através das pequenas coisas.
+Porque, às vezes, são justamente elas que acabam se tornando as mais importantes.
+</p>
+
+</div>
+
+
+<div class="text-block">
+
+<h3>
+    Se um dia você esquecer o quanto é importante
+</h3>
+
+<p>
+Se algum dia você esquecer o quanto significa para mim, eu espero que volte
+para estas palavras.
+</p>
+
+<p>
+Espero que você se lembre de que existiu alguém que olhou para tudo aquilo
+que vocês viveram e decidiu acreditar que ainda havia algo bonito para descobrir.
+</p>
+
+<p>
+Você não é apenas uma parte do meu passado.
+Você é alguém que está presente no meu agora.
+E, enquanto a vida permitir, eu quero continuar descobrindo quais capítulos
+ainda podemos escrever.
+</p>
+
+</div>
+
+
+<div class="text-block">
+
+<h3>
+    Eu não sei onde isso vai nos levar
+</h3>
+
+<p>
+Eu não sei o que o futuro preparou para nós.
+Não sei qual será o nome daquilo que estamos construindo.
+Não sei onde estaremos daqui a meses ou anos.
+</p>
+
+<p>
+Mas talvez eu não precise saber agora.
+</p>
+
+<p>
+Talvez seja suficiente saber que, hoje, eu quero você por perto.
+Quero continuar conhecendo você.
+Quero continuar vivendo momentos ao seu lado.
+E quero descobrir, com você, até onde essa história pode chegar.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     FRASES
+===================================================== -->
+
+<section id="quotes">
+
+<div class="quote-stage">
+
+<div class="quote active">
+    <div class="quote-text">
+        "Amor não é olhar um para o outro,
+        é olhar juntos na mesma direção."
+    </div>
+    <span class="quote-author">
+        Antoine de Saint-Exupéry
+    </span>
+</div>
+
+<div class="quote">
+    <div class="quote-text">
+        "Aqueles que passam por nós não vão sós.
+        Deixam um pouco de si, levam um pouco de nós."
+    </div>
+    <span class="quote-author">
+        Antoine de Saint-Exupéry
+    </span>
+</div>
+
+<div class="quote">
+    <div class="quote-text">
+        "A vida é feita de escolhas.
+        Quando você dá um passo para frente,
+        alguma coisa fica para trás."
+    </div>
+    <span class="quote-author">
+        Clarice Lispector
+    </span>
+</div>
+
+<div class="quote">
+    <div class="quote-text">
+        "Amar é mudar a alma de casa."
+    </div>
+    <span class="quote-author">
+        Mario Quintana
+    </span>
+</div>
+
+<div class="quote">
+    <div class="quote-text">
+        "A felicidade é uma palavra de dez letras.
+        A minha se resume em quatro: você."
+    </div>
+    <span class="quote-author">
+        Desconhecido
+    </span>
+</div>
+
+<div class="quote">
+    <div class="quote-text">
+        "O amor é uma companhia.
+        Já não sei andar só pelos caminhos,
+        porque já não posso andar só."
+    </div>
+    <span class="quote-author">
+        Fernando Pessoa
+    </span>
+</div>
+
+<div class="quote">
+    <div class="quote-text">
+        "Há sempre alguma loucura no amor.
+        Mas há também sempre alguma razão na loucura."
+    </div>
+    <span class="quote-author">
+        Friedrich Nietzsche
+    </span>
+</div>
+
+<div class="quote">
+    <div class="quote-text">
+        "A medida do amor é amar sem medida."
+    </div>
+    <span class="quote-author">
+        Santo Agostinho
+    </span>
+</div>
+
+<div class="quote">
+    <div class="quote-text">
+        "O amor é a força mais humilde,
+        mas a mais poderosa de que dispõe o mundo."
+    </div>
+    <span class="quote-author">
+        Mahatma Gandhi
+    </span>
+</div>
+
+<div class="quote">
+    <div class="quote-text">
+        "E que seja sempre assim:
+        que a gente escolha ficar,
+        mesmo quando a vida nos ensine a partir."
+    </div>
+    <span class="quote-author">
+        Autor desconhecido
+    </span>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     FOTOS
+===================================================== -->
+
+<section id="photos">
+
+<h2 class="section-title">
+    Alguns dos nossos momentos
+</h2>
+
+<p class="section-subtitle">
+    Porque algumas memórias merecem um lugar especial.
+</p>
+
+<div class="polaroid-gallery">
+
+<div class="polaroid">
+    <img src="casal1.jpg" alt="Melina e Kevin">
+    <div class="polaroid-caption">
+        Um momento que eu guardaria mil vezes.
+    </div>
+</div>
+
+<div class="polaroid">
+    <img src="casal2.jpg" alt="Melina e Kevin">
+    <div class="polaroid-caption">
+        Talvez você nem perceba o quanto isso significa.
+    </div>
+</div>
+
+<div class="polaroid">
+    <img src="casal3.jpg" alt="Melina e Kevin">
+    <div class="polaroid-caption">
+        Mais uma memória para guardar comigo.
+    </div>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     ENCERRAMENTO
+===================================================== -->
+
+<section id="ending">
+
+<div class="ending-content">
+
+<p class="ending-line ending-small">
+    Se você chegou até aqui...
+</p>
+
+<p class="ending-line ending-small">
+    Então talvez já tenha entendido.
+</p>
+
+<p class="ending-line ending-big">
+    A gente ainda não sabe exatamente o que somos.
+</p>
+
+<p class="ending-line ending-big">
+    Mas eu sei o que você se tornou para mim.
+</p>
+
+<p class="ending-line ending-small">
+    Alguém que eu quero por perto.
+</p>
+
+<p class="ending-line ending-small">
+    Alguém que eu quero continuar conhecendo.
+</p>
+
+<p class="ending-line ending-small">
+    Alguém com quem eu gostaria de descobrir
+    até onde essa história pode chegar.
+</p>
+
+<div class="names">
+    Melina & Kevin
+</div>
+
+<div class="date">
+    22.06.2026
+</div>
+
+<div class="made">
+    Feito por Melina, para Kevin.
+</div>
+
+<div class="final-phrase">
+    "Talvez algumas histórias não precisem começar perfeitas.
+    Talvez elas só precisem encontrar duas pessoas dispostas
+    a escrevê-las novamente."
+</div>
+
+</div>
+
+</section>
+
+
+<script>
+
+/* =========================================================
+   ABRIR CARTA + MÚSICA
+========================================================= */
+
+function openLetter() {
+
+    const intro = document.getElementById("intro");
+    const music = document.getElementById("music");
+
+    intro.classList.add("hidden");
+
+    music.volume = 0.45;
+
+    music.play().catch(error => {
+        console.log("O navegador bloqueou o áudio:", error);
+    });
+
+    createHearts();
+
+    setTimeout(() => {
+        document.getElementById("letter").scrollIntoView({
+            behavior: "smooth"
+        });
+    }, 1200);
+}
+
+
+/* =========================================================
+   CORAÇÕES FLUTUANTES
+========================================================= */
+
+function createHearts() {
+
+    const container = document.getElementById("hearts");
+
+    for (let i = 0; i < 25; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.classList.add("heart");
+
+        heart.style.left = Math.random() * 100 + "%";
+
+        heart.style.animationDuration =
+            (7 + Math.random() * 10) + "s";
+
+        heart.style.animationDelay =
+            Math.random() * 10 + "s";
+
+        const size = 10 + Math.random() * 15;
+
+        heart.style.width = size + "px";
+        heart.style.height = size + "px";
+
+        container.appendChild(heart);
+    }
+}
+
+
+/* =========================================================
+   INTERAÇÃO DO AMOR
+========================================================= */
+
+function startLoveTest() {
+
+    const button = document.getElementById("discoverButton");
+    const progressContainer =
+        document.getElementById("progressContainer");
+
+    const progressFill =
+        document.getElementById("progressFill");
+
+    const progressNumber =
+        document.getElementById("progressNumber");
+
+    const result =
+        document.getElementById("loveResult");
+
+    button.style.display = "none";
+
+    progressContainer.style.display = "block";
+
+    let progress = 0;
+
+    const interval = setInterval(() => {
+
+        progress++;
+
+        progressFill.style.width = progress + "%";
+
+        progressNumber.textContent =
+            progress + "%";
+
+        if (progress >= 100) {
+
+            clearInterval(interval);
+
+            setTimeout(() => {
+
+                progressContainer.style.display =
+                    "none";
+
+                result.style.display =
+                    "block";
+
+            }, 800);
+
+        }
+
+    }, 35);
+
+}
+
+
+/* =========================================================
+   CONTADOR DESDE 22/06/2026
+========================================================= */
+
+function updateCounter() {
+
+    const startDate =
+        new Date("2026-06-22T00:00:00");
+
+    const now =
+        new Date();
+
+    const difference =
+        now - startDate;
+
+    if (difference < 0) return;
+
+    const totalSeconds =
+        Math.floor(difference / 1000);
+
+    const days =
+        Math.floor(totalSeconds / 86400);
+
+    const hours =
+        Math.floor(
+            (totalSeconds % 86400) / 3600
+        );
+
+    const minutes =
+        Math.floor(
+            (totalSeconds % 3600) / 60
+        );
+
+    const seconds =
+        totalSeconds % 60;
+
+    document.getElementById("days")
+        .textContent = days;
+
+    document.getElementById("hours")
+        .textContent = hours;
+
+    document.getElementById("minutes")
+        .textContent = minutes;
+
+    document.getElementById("seconds")
+        .textContent = seconds;
+
+}
+
+updateCounter();
+
+setInterval(updateCounter, 1000);
+
+
+/* =========================================================
+   FRASES AUTOMÁTICAS
+========================================================= */
+
+const quotes =
+    document.querySelectorAll(".quote");
+
+let currentQuote = 0;
+
+setInterval(() => {
+
+    quotes[currentQuote]
+        .classList.remove("active");
+
+    currentQuote =
+        (currentQuote + 1) %
+        quotes.length;
+
+    quotes[currentQuote]
+        .classList.add("active");
+
+}, 6000);
+
+
+/* =========================================================
+   POLAROIDS APARECENDO AO ROLAR
+========================================================= */
+
+const polaroids =
+    document.querySelectorAll(".polaroid");
+
+const observer =
+    new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target
+                        .classList.add("show");
+
+                }
+
+            });
+
+        },
+        {
+            threshold: .2
+        }
+    );
+
+polaroids.forEach(polaroid => {
+    observer.observe(polaroid);
+});
+
+
+/* =========================================================
+   ENCERRAMENTO ANIMADO
+========================================================= */
+
+const endingLines =
+    document.querySelectorAll(".ending-line");
+
+const endingObserver =
+    new IntersectionObserver(
+        entries => {
+
+            if (entries[0].isIntersecting) {
+
+                endingLines.forEach(
+                    (line, index) => {
+
+                        setTimeout(() => {
+
+                            line.classList
+                                .add("show");
+
+                        }, index * 1000);
+
+                    }
+                );
+
+                endingObserver.disconnect();
+
+            }
+
+        },
+        {
+            threshold: .2
+        }
+    );
+
+endingObserver.observe(
+    document.getElementById("ending")
+);
+
+</script>
+
+</body>
+</html>
